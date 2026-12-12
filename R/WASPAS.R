@@ -27,7 +27,7 @@ apply.WASPAS <- function(mat, weights, beneficial.vector, lambda){
 
   mat->weighted.mat
 
-  weighted.mat[,beneficial.vector] <- t(mat[, beneficial.vector]/t(apply(mat[, beneficial.vector, drop = FALSE], 2, max)))
+  weighted.mat[,beneficial.vector] <- t(t(mat[, beneficial.vector, drop = FALSE])/apply(mat[, beneficial.vector, drop = FALSE], 2, max))
   weighted.mat[,-beneficial.vector] <- t(apply(mat[, -beneficial.vector, drop = FALSE], 2, min)/t(mat[,-beneficial.vector]))
 
 

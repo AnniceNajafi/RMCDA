@@ -37,7 +37,7 @@ apply.MOORA <- function(mat, weights, beneficial.vector, normalized = FALSE){
     A <- (weighted.normalized.mat[,beneficial.vector])
   }
 
-  if((ncol(mat)-length(beneficial.vector))>1){
+  if((ncol(mat)-length(beneficial.vector))!=1){
     B <- rowSums(weighted.normalized.mat[,-beneficial.vector])
   }else{
     B <- (weighted.normalized.mat[,-beneficial.vector])
